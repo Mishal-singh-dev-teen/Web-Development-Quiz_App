@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="main-cont">
+        <section class="heading">
+            <h1 class="head-title">Quiz App</h1>
+            <div class="stats">
+                <span>Question: <strong id="ques-num">1/5</strong></span>
+                <span>Score: <strong id="score">0</strong></span>
+            </div>
+        </section>
+
+        <section class="main-card">
+            <!-- Quiz Screen -->
+            <div id="quiz-box">
+                <div class="question-sect">
+                    <p>Q. <span id="ques-display">Loading question...</span></p>
+                </div>
+
+                <div class="options-sect" id="options-container">
+                    <button class="option-btn">A. <span class="option" id="opt1"></span></button>
+                    <button class="option-btn">B. <span class="option" id="opt2"></span></button>
+                    <button class="option-btn">C. <span class="option" id="opt3"></span></button>
+                    <button class="option-btn">D. <span class="option" id="opt4"></span></button>
+                </div>
+
+                <div class="controls">
+                    <button id="next-btn" class="action-btn" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <!-- Result Screen (Hidden until quiz finishes) -->
+            <div id="result-box" class="hide">
+                <h2>Quiz Completed!</h2>
+                <p>Your Final Score: <span id="final-score">0</span> / <span id="total-ques">5</span></p>
+                <button id="restart-btn" class="action-btn">Play Again</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
