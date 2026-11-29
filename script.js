@@ -79,33 +79,28 @@ const  DisplayScore = () =>{
 const loadQuestion = () => {
     ques_display.innerText = questions[currentQuestion_I].question;
 
-    options.forEach((opt) => {
-        if (opt.firstElementChild.id === 'opt1') {
-            opt.firstElementChild.innerText = questions[currentQuestion_I].options[0];
-        }
-        else if (opt.firstElementChild.id === 'opt2') {
-            opt.firstElementChild.innerText = questions[currentQuestion_I].options[1];
-        }
-        else if (opt.firstElementChild.id === 'opt3') {
-            opt.firstElementChild.innerText = questions[currentQuestion_I].options[2];
-        }
-        else {
-            opt.firstElementChild.innerText = questions[currentQuestion_I].options[3];
-        }
+    options.forEach((opt, index) => {
+        opt.firstElementChild.innerText =
+            questions[currentQuestion_I].options[index];
 
         opt.classList.remove('correct', 'wrong');
         opt.disabled = false;
     });
+
+    ques_num.innerText = `${currentQuestion_I + 1} / ${questions.length}`;
+
+    nxt_btn.disabled = true;
     
     let curentIndex = currentQuestion_I + 1;
     
     ques_num.innerText = `${curentIndex} / ${questions.length}`;
-
+    
     if(nxt_btn.disabled === false){  
         nxt_btn.disabled = true;
     }
     
 }
+
 
 
 nxt_btn.addEventListener('click', () => {
@@ -135,9 +130,6 @@ options.forEach((opt) => {
         options.forEach((opt) => {
             if(opt.firstElementChild.innerText === correctAns){
                 opt.classList.add('correct');
-            }
-            else{
-                opt.classList.add('wrong');
             }
         });
 
